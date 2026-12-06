@@ -1,8 +1,10 @@
-prometheus-client>=0.19.0
-influxdb-client>=1.38.0
+prometheus-client>=0.26.0
+influxdb-client>=1.50.0
 pms5003==0.0.5
 pimoroni-bme280>=1.0.0
-enviroplus>=0.0.6
+# enviroplus 1.x requires pms5003>=1 and gpiod 2.x, which has no armv7 wheel
+enviroplus>=0.0.6,<1
 RPi.GPIO>=0.7.1
 smbus>=1.1.post2
-requests>=2.31.0
+pyserial>=3.5
+requests>=2.34.2
