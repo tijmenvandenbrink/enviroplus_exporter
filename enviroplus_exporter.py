@@ -13,7 +13,7 @@ from prometheus_client import start_http_server, Gauge, Histogram
 
 from bme280 import BME280
 from enviroplus import gas
-from pms5003 import PMS5003, ReadTimeoutError as pmsReadTimeoutError, SerialTimeoutError as pmsSerialTimeoutError
+from pms5003 import PMS5003, ReadTimeoutError as pmsReadTimeoutError, SerialTimeoutError as pmsSerialTimeoutError, ChecksumMismatchError as pmsChecksumMismatchError
 
 from influxdb_client import InfluxDBClient, Point
 from influxdb_client.client.write_api import SYNCHRONOUS
@@ -171,6 +171,8 @@ def get_particulates():
         pms_data = pms5003.read()
     except pmsReadTimeoutError:
         logging.warning("Timed out reading PMS5003.")
+    except pmsChecksumMismatchError:
+        logging.warning("PMS5003 checksum mismatch, skipping this reading.")
     except (IOError, pmsSerialTimeoutError):
         logging.warning("Could not get particulate matter readings.")
     else:
